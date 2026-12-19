@@ -67,7 +67,6 @@ struct FlightLogView: View {
                                 }
                             }
                         }
-                        Color.clear.frame(height: 60).listRowBackground(Color.clear)
                     }
                     .listStyle(.insetGrouped)
                     .searchable(text: $search)
@@ -99,7 +98,8 @@ struct FlightLogView: View {
                         Button { showPaywall = true } label: { Image(systemName: "square.and.arrow.up") }
                     }
                 }
-                ToolbarItem(placement: .primaryAction) {
+                ToolbarItemGroup(placement: .primaryAction) {
+                    QuickReferenceToolbarButton()
                     Button { showAdd = true } label: { Image(systemName: "plus") }
                         .accessibilityLabel("Log a flight")
                 }

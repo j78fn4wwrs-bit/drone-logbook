@@ -254,3 +254,22 @@ struct QuickReferenceCardView: View {
         .foregroundStyle(.white)
     }
 }
+
+/// Compact shield-check toolbar button that opens the Quick-Reference Card full screen.
+/// Placed in the top-right toolbar of the Vault, Hangar, Pilot Log and Settings tabs.
+struct QuickReferenceToolbarButton: View {
+    @State private var showReferenceCard = false
+
+    var body: some View {
+        Button {
+            showReferenceCard = true
+        } label: {
+            Image(systemName: "checkmark.shield")
+        }
+        .accessibilityLabel("Quick-Reference Card")
+        .accessibilityHint("Opens your credentials full screen")
+        .fullScreenCover(isPresented: $showReferenceCard) {
+            QuickReferenceCardView()
+        }
+    }
+}

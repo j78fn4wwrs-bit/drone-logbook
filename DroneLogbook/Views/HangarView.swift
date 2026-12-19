@@ -53,14 +53,15 @@ struct HangarView: View {
                             }
                         }
                         .padding(16)
-                        .padding(.bottom, 80)
+                        .padding(.bottom, 16)
                     }
                     .background(Color.bg)
                 }
             }
             .navigationTitle("Hangar")
             .toolbar {
-                ToolbarItem(placement: .primaryAction) {
+                ToolbarItemGroup(placement: .primaryAction) {
+                    QuickReferenceToolbarButton()
                     Button { addTapped() } label: { Image(systemName: "plus") }
                         .accessibilityLabel("Add drone")
                 }

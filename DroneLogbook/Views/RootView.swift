@@ -10,7 +10,6 @@ struct RootView: View {
     @AppStorage("didOnboard") private var didOnboard = false
     @AppStorage("remindersOn") private var remindersOn = false
     @AppStorage("reminderLeadDays") private var reminderLeadDays = 30
-    @State private var showReferenceCard = false
 
     var body: some View {
         TabView {
@@ -22,25 +21,6 @@ struct RootView: View {
                 .tabItem { Label("Log", systemImage: "book.closed.fill") }
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape.fill") }
-        }
-        .overlay(alignment: .bottomTrailing) {
-            Button {
-                showReferenceCard = true
-            } label: {
-                Label("Quick-Reference Card", systemImage: "checkmark.shield.fill")
-                    .font(.headline)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
-                    .foregroundStyle(.white)
-                    .background(Color.brand, in: Capsule())
-                    .shadow(color: .black.opacity(0.25), radius: 8, y: 4)
-            }
-            .padding(.trailing, 16)
-            .padding(.bottom, 64)
-            .accessibilityHint("Opens your credentials full screen")
-        }
-        .fullScreenCover(isPresented: $showReferenceCard) {
-            QuickReferenceCardView()
         }
         .fullScreenCover(isPresented: Binding(get: { !didOnboard }, set: { if !$0 { didOnboard = true } })) {
             OnboardingView { didOnboard = true }

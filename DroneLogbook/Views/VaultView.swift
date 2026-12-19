@@ -57,7 +57,8 @@ struct VaultView: View {
             .listStyle(.insetGrouped)
             .navigationTitle("Vault")
             .toolbar {
-                ToolbarItem(placement: .primaryAction) {
+                ToolbarItemGroup(placement: .primaryAction) {
+                    QuickReferenceToolbarButton()
                     Button { showAdd = true } label: { Image(systemName: "plus") }
                         .accessibilityLabel("Add document")
                 }

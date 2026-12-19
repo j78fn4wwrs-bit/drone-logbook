@@ -117,10 +117,14 @@ struct SettingsView: View {
                     Text(AppConfig.disclaimer + " Always carry your official FAA documents as required, and check airspace and local rules before you fly.")
                         .font(.footnote)
                 }
-                Color.clear.frame(height: 60).listRowBackground(Color.clear)
             }
             .listStyle(.insetGrouped)
             .navigationTitle("Settings")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    QuickReferenceToolbarButton()
+                }
+            }
             .sheet(isPresented: $showPaywall) { UpgradeSheet() }
         }
     }
