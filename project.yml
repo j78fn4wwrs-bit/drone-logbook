@@ -8,7 +8,7 @@ options:
 packages:
   MJKit:
     url: https://github.com/j78fn4wwrs-bit/MJKit
-    branch: main
+    revision: 99680ea31e40f9dcc72239b5501ba5710aba5c57
 settings:
   base:
     SWIFT_VERSION: "5.0"
